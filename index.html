@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>870 Shotgun Parts Quiz</title>
+  <link rel="icon" href="favicon.ico">
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -57,5 +58,87 @@
       color: #fff;
     }
     .incorrect {
-      background:
-
+      background: #e74c3c;
+      border-color: #c0392b;
+      color: #fff;
+    }
+    #score {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #ffd700;
+    }
+    #check-btn {
+      margin-top: 30px;
+      padding: 10px 22px;
+      background: #3498db;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #check-btn:hover {
+      background: #2980b9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img id="shotgun-img" src="shotgun-diagram.png" alt="870 Shotgun Diagram">
+    <!-- Example part: adjust positioning and add more as needed -->
+    <div class="part" style="top: 90px; left: 100px;">
+      <label for="part1">Barrel</label>
+      <select id="part1">
+        <option value="">Select part</option>
+        <option value="Barrel">Barrel</option>
+        <option value="Stock">Stock</option>
+        <option value="Trigger">Trigger</option>
+      </select>
+    </div>
+    <div class="part" style="top: 220px; left: 300px;">
+      <label for="part2">Stock</label>
+      <select id="part2">
+        <option value="">Select part</option>
+        <option value="Barrel">Barrel</option>
+        <option value="Stock">Stock</option>
+        <option value="Trigger">Trigger</option>
+      </select>
+    </div>
+    <div class="part" style="top: 180px; left: 500px;">
+      <label for="part3">Trigger</label>
+      <select id="part3">
+        <option value="">Select part</option>
+        <option value="Barrel">Barrel</option>
+        <option value="Stock">Stock</option>
+        <option value="Trigger">Trigger</option>
+      </select>
+    </div>
+    <button id="check-btn">Check Answers</button>
+    <div id="score"></div>
+  </div>
+  <script>
+    const answers = {
+      part1: "Barrel",
+      part2: "Stock",
+      part3: "Trigger"
+    };
+
+    document.getElementById('check-btn').addEventListener('click', function() {
+      let score = 0;
+      Object.keys(answers).forEach(id => {
+        const select = document.getElementById(id);
+        if (select.value === answers[id]) {
+          select.classList.add('correct');
+          select.classList.remove('incorrect');
+          score++;
+        } else {
+          select.classList.add('incorrect');
+          select.classList.remove('correct');
+        }
+      });
+      document.getElementById('score').textContent = 'Score: ' + score + ' / ' + Object.keys(answers).length;
+    });
+  </script>
+</body>
+</html>
